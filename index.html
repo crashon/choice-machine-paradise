@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>뽑기 천국 - Choice Machine Paradise</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- 헤더 -->
+    <header class="header">
+        <div class="header-content">
+            <h1 class="logo">🎰 뽑기 천국</h1>
+            <div class="user-info">
+                <div class="coins">
+                    <span class="coin-icon">🪙</span>
+                    <span id="coinAmount">1000</span>
+                </div>
+                <div class="items-count">
+                    <span class="item-icon">🎁</span>
+                    <span id="itemCount">0</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 메인 컨텐츠 -->
+    <main class="main-container">
+        <!-- 네비게이션 -->
+        <nav class="nav-tabs">
+            <button class="nav-tab active" data-tab="lobby">🏠 로비</button>
+            <button class="nav-tab" data-tab="collection">📦 컬렉션</button>
+        </nav>
+
+        <!-- 로비 화면 -->
+        <div id="lobby" class="tab-content active">
+            <div class="lobby-welcome">
+                <h2>운과 기술로 천국을 뽑아라! 🌟</h2>
+                <p>원하는 뽑기 기계를 선택하세요</p>
+            </div>
+
+            <div class="machines-grid">
+                <!-- 캡슐 토이 머신 -->
+                <div class="machine-card" data-machine="capsule">
+                    <div class="machine-preview capsule-preview">
+                        <div class="capsule-machine">
+                            <div class="machine-top"></div>
+                            <div class="machine-globe">
+                                <div class="capsule"></div>
+                                <div class="capsule"></div>
+                                <div class="capsule"></div>
+                            </div>
+                            <div class="machine-handle">
+                                <div class="handle"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="machine-info">
+                        <h3>🎡 캡슐 토이 머신</h3>
+                        <p>손잡이를 돌려 랜덤 아이템을 획득하세요!</p>
+                        <div class="machine-cost">💰 50 코인</div>
+                        <button class="play-btn" data-machine="capsule">플레이</button>
+                    </div>
+                </div>
+
+                <!-- 크레인 게임 -->
+                <div class="machine-card" data-machine="crane">
+                    <div class="machine-preview crane-preview">
+                        <div class="crane-machine">
+                            <div class="crane-box">
+                                <div class="crane">
+                                    <div class="crane-arm"></div>
+                                    <div class="crane-claw">
+                                        <div class="claw-left"></div>
+                                        <div class="claw-right"></div>
+                                    </div>
+                                </div>
+                                <div class="prize">🧸</div>
+                                <div class="prize">🐻</div>
+                                <div class="prize">🐰</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="machine-info">
+                        <h3>🏗️ 크레인 게임</h3>
+                        <p>타이밍을 맞춰 인형을 잡아보세요!</p>
+                        <div class="machine-cost">💰 100 코인</div>
+                        <button class="play-btn" data-machine="crane">플레이</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 컬렉션 화면 -->
+        <div id="collection" class="tab-content">
+            <div class="collection-header">
+                <h2>📦 나의 컬렉션</h2>
+                <div class="collection-stats">
+                    <div class="stat">
+                        <span class="stat-label">총 아이템:</span>
+                        <span class="stat-value" id="totalItems">0</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">희귀 아이템:</span>
+                        <span class="stat-value" id="rareItems">0</span>
+                    </div>
+                </div>
+            </div>
+            <div id="collectionGrid" class="collection-grid">
+                <div class="empty-collection">
+                    <p>🎰 아직 아이템이 없습니다</p>
+                    <p>뽑기 기계에서 아이템을 획득해보세요!</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 캡슐 토이 게임 모달 -->
+    <div id="capsuleModal" class="game-modal">
+        <div class="modal-content capsule-game">
+            <button class="close-btn">&times;</button>
+            <h2>🎡 캡슐 토이 머신</h2>
+            
+            <div class="capsule-machine-large">
+                <div class="machine-body">
+                    <div class="globe-container">
+                        <div id="capsuleGlobe" class="capsule-globe">
+                            <!-- 캡슐들이 여기에 동적으로 추가됨 -->
+                        </div>
+                    </div>
+                    <div class="dispenser">
+                        <div id="dispensedCapsule" class="dispensed-capsule"></div>
+                    </div>
+                </div>
+                <div class="machine-base">
+                    <div id="capsuleHandle" class="handle-container">
+                        <div class="handle-knob">돌리기</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="game-instructions">
+                <p>🎯 손잡이를 클릭해서 돌리세요!</p>
+                <p class="cost-info">💰 비용: 50 코인</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 크레인 게임 모달 -->
+    <div id="craneModal" class="game-modal">
+        <div class="modal-content crane-game">
+            <button class="close-btn">&times;</button>
+            <h2>🏗️ 크레인 게임</h2>
+            
+            <div class="crane-game-area">
+                <div class="crane-container">
+                    <div id="craneArm" class="crane-arm-game">
+                        <div class="arm-cable"></div>
+                        <div class="arm-claw">
+                            <div class="claw-part left"></div>
+                            <div class="claw-part right"></div>
+                        </div>
+                    </div>
+                </div>
+                <div id="prizeArea" class="prize-area">
+                    <!-- 상품들이 여기에 동적으로 추가됨 -->
+                </div>
+                <div class="drop-zone"></div>
+            </div>
+
+            <div class="crane-controls">
+                <div class="control-buttons">
+                    <button id="moveLeft" class="control-btn">⬅️</button>
+                    <button id="grabButton" class="control-btn grab-btn">⬇️ 잡기</button>
+                    <button id="moveRight" class="control-btn">➡️</button>
+                </div>
+                <div class="game-instructions">
+                    <p>🎯 좌우로 이동한 후 잡기 버튼을 누르세요!</p>
+                    <p class="cost-info">💰 비용: 100 코인</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 결과 모달 -->
+    <div id="resultModal" class="result-modal">
+        <div class="result-content">
+            <button class="close-btn">&times;</button>
+            <div id="resultMessage" class="result-message"></div>
+            <div id="resultItem" class="result-item"></div>
+            <button id="resultOkBtn" class="result-ok-btn">확인</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
